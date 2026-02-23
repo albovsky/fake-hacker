@@ -1,0 +1,45 @@
+# Pentagon Sequence Widget Redesign
+
+The goal is to totally overhaul the widgets in the Pentagon Sequence, pushing way past standard UI into a highly experimental, chaotic, and visually overwhelming Cyberpunk / Mr. Robot / Evangelion-esque UI. The designs should feel alive, slightly unstable, and incredibly action-dense.
+
+## Proposed Changes
+
+### src/Widgets.tsx & src/index.css
+
+We will replace the existing widgets with the following experimental concepts:
+
+#### `SequenceWidget` (Encryption Grid)
+- **Concept**: Instead of a progress bar, we display a dense grid of chaotic alien/cyber characters or raw hex. As progress increases, a "decryption wave" passes over the grid, resolving the chaos into clean, readable system code. In danger mode, the resolved code starts melting back into chaotic, red glitch characters.
+
+#### `CpuWidget` (Core Matrix)
+- **Concept**: A 8x8 grid of "CPU cores" (64 total mini-blocks). Each block rapidly fluctuates in opacity and color. It's not a bar chart, it's a dynamic heatmap. In danger mode, the heatmap becomes erratic, with cores flashing bright white and red, simulating thermal runaway.
+
+#### `RamWidget` (Hex Dump Memory Sector)
+- **Concept**: A rapidly scrolling block of raw memory hex dump (e.g., `0x7FFF... A4 2F 9B ...`). We simulate memory paging by having chunks of the hex dump flash highlight-color. In danger mode, random bytes are overwritten with `[CORRUPT]` or `ERR` in bright red, moving aggressively through the stack.
+
+#### `NetworkTopologyWidget` (Orbital Routing Graph)
+- **Concept**: A dynamic SVG graph where nodes orbit a central "MAINFRAME" node. Packets (glowing dots) travel along bezier curves between nodes. In danger mode, nodes vibrate violently, connections snap and turn jagged, and packet flow becomes overwhelmingly fast and chaotic. 
+
+#### `SystemStatusWidget` (Biometric / Core HUD)
+- **Concept**: A complex, overlapping set of rotating SVG rings (like a high-tech targeting reticle or bio-scanner). The rings rotate at different speeds. Inside the rings, a "Core Temp" readout numeric value shakes. In danger mode, the rings misalign, rotate off-axis (using CSS 3D transforms), and the text heavily glitches with CSS text-shadow splitting.
+
+#### `ProcessWidget` (Threat Waterfall)
+- **Concept**: A "Matrix-style" cascading list of processes. New processes push old ones down. Instead of a clean table, it's a raw feed of `USER@PID: COMMAND`. When "Danger Mode" hits, specific processes are flagged as `[ROOTKIT]` or `[PARASITE]`, blink violently, and get "terminated" with a red strikethrough and a glitch animation.
+
+#### `NetworkWidget` (Global Packet Sniffer)
+- **Concept**: Display fake IP addresses, geolocations, and protocol types (e.g., `TCP 192.168.1.1 (MOSCOW) -> 10.0.0.1 (PENTAGON)`). The text renders with a visible "typing" or "decoding" effect (scrambled letters resolving to the final text). 
+
+#### `CryptoMiningWidget` (Blockchain Hash Tree)
+- **Concept**: Visualize a tree-like structure of crypto hashes. A new row of hashes appears, linked by ASCII tree branches `├─` and `└─`. It looks like an expanding virus or fractal. In danger mode, the branches turn red and the hashes are replaced with `ACCESS DENIED` warnings.
+
+## Verification Plan
+
+### Manual Verification
+1. Run the application (`npm run dev`).
+2. Click **[ BREACH PENTAGON FIREWALL ]**.
+3. Observe the new widgets:
+   - Check that animations (HUD spinning, hex decrypting, memory allocation) are active and performant.
+   - Verify the aesthetics match the Cyberpunk/Deus Ex theme (neon colors, dark backgrounds, high-tech visuals).
+4. Trigger the sequence to enter "Danger Mode":
+   - Verify that all widgets visibly react (colors shifting to red, animations speeding up, glitch effects intensifying).
+5. Ensure no widgets overflow their sidebar containers.
